@@ -140,6 +140,8 @@ export type HeaderPanelOptions = {
   titleEnabled?: boolean;
   /** Determines if the download button is shown in the header */
   downloadEnabled: boolean;
+  /** Determines if the bookmark button is shown in the header */
+  bookmarkEnabled?: boolean;
 };
 
 export type HeaderPanelContent = {
@@ -147,6 +149,7 @@ export type HeaderPanelContent = {
   settings: string;
   help: string;
   download: string;
+  bookmark: string;
 };
 
 type HeaderPanel = ModuleConfig & {

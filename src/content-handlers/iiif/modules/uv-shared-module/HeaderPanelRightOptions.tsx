@@ -4,7 +4,7 @@ import { IIIFEvents } from "../../IIIFEvents";
 import { IIIFExtensionHost } from "../../IIIFExtensionHost";
 import { IExtension } from "./IExtension";
 import { HeaderPanelContent, HeaderPanelOptions } from "../../BaseConfig";
-import { Download, Settings } from "./Icons";
+import { Bookmark, Download, Settings } from "./Icons";
 
 interface Props {
   extensionHost: IIIFExtensionHost;
@@ -31,12 +31,14 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
   const showHelp = !!(options.helpEnabled && options.helpUrl);
   const showSettings = options.settingsButtonEnabled !== false;
   const showDownload = options.downloadEnabled !== false;
+  const showBookmark = options.bookmarkEnabled === true;
 
   // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
   const visibleButtons = [
     alternateLocale && "locale",
     showHelp && "help",
     showDownload && "download",
+    showBookmark && "bookmark",
     showSettings && "settings",
   ].filter(Boolean);
   const alignFor = (name: string) =>
@@ -44,6 +46,16 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
 
   return (
     <>
+      {showBookmark && (
+        <Button
+          className="bookmark"
+          label={content.bookmark}
+          tooltipAlign={alignFor("bookmark")}
+          onClick={() => extensionHost.publish(IIIFEvents.BOOKMARK)}
+        >
+          <Bookmark />
+        </Button>
+      )}
       {showDownload && (
         <Button
           className="download"

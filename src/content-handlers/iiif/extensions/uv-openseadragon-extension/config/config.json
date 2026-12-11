@@ -213,13 +213,15 @@
         "localeToggleEnabled": false,
         "settingsButtonEnabled": true,
         "titleEnabled": true,
-        "downloadEnabled": true
+        "downloadEnabled": true,
+        "bookmarkEnabled": true
       },
       "content": {
         "close": "$close",
         "settings": "$settings",
         "help": "$help",
-        "download": "$download"
+        "download": "$download",
+        "bookmark": "$bookmark"
       }
     },
     "helpDialogue": {

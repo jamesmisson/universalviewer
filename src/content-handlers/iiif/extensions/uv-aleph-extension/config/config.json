@@ -135,13 +135,15 @@
         "settingsButtonEnabled": true,
         "helpEnabled": false,
         "helpUrl": "https://universalviewer.io",
-        "downloadEnabled": true
+        "downloadEnabled": true,
+        "bookmarkEnabled": true
       },
       "content": {
         "close": "$close",
         "settings": "$settings",
         "help": "$help",
-        "download": "$download"
+        "download": "$download",
+        "bookmark": "$bookmark"
       }
     },
     "helpDialogue": {

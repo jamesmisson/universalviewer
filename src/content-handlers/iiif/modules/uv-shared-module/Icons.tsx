@@ -26,6 +26,29 @@ export const AdjustImage: React.FC<IconProps> = ({
   </svg>
 );
 
+export const Bookmark: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  fill = "currentColor",
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g>
+      <polygon points="20,23.1 15,19.1 10,23 10,8 20,8" />
+    </g>
+  </svg>
+);
+
 export const CollapseRightPanel: React.FC<IconProps> = ({
   className = "",
   width = 30,
