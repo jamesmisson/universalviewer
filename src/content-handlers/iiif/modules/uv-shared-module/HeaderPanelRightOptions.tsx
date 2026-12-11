@@ -4,8 +4,16 @@ import { IIIFEvents } from "../../IIIFEvents";
 import { IIIFExtensionHost } from "../../IIIFExtensionHost";
 import { IExtension } from "./IExtension";
 import { HeaderPanelContent, HeaderPanelOptions } from "../../BaseConfig";
-import { Bookmark, Download, Settings, Share } from "./Icons";
+import {
+  Bookmark,
+  Download,
+  ExitFullScreen,
+  FullScreen,
+  Settings,
+  Share,
+} from "./Icons";
 import { Documents } from "../../Utils";
+import { Events } from "../../../../Events";
 
 interface Props {
   extensionHost: IIIFExtensionHost;
@@ -40,6 +48,10 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
     options.shareEnabled !== false && extension.helper.isUIEnabled("share");
   const showEmbed =
     options.embedEnabled === true && extension.helper.isUIEnabled("embed");
+  const showFullScreen =
+    options.fullscreenEnabled !== false && Documents.supportsFullscreen();
+
+  const isFullScreen = extension.isFullScreen();
 
   // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
   const visibleButtons = [
@@ -160,6 +172,16 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
           }}
         >
           <Settings />
+        </Button>
+      )}
+      {showFullScreen && (
+        <Button
+          className={isFullScreen ? "exitFullscreen" : "fullScreen"}
+          label={isFullScreen ? content.exitFullScreen : content.fullScreen}
+          tooltipAlign={alignFor("fullScreen")}
+          onClick={() => extensionHost.publish(Events.TOGGLE_FULLSCREEN)}
+        >
+          {isFullScreen ? <ExitFullScreen /> : <FullScreen />}
         </Button>
       )}
     </>

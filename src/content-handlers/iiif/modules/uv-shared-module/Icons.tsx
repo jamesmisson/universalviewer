@@ -119,6 +119,32 @@ export const Download: React.FC<IconProps> = ({
   </svg>
 );
 
+export const ExitFullScreen: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  fill = "currentColor",
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g id="XMLID_467_">
+      <polygon points="22,17 19.3,17 17,17 17,18.6 17,22 19,22 19,19 22,19 	" />
+      <polygon points="17,8 17,10.7 17,13 18.6,13 22,13 22,11 19,11 19,8 	" />
+      <polygon points="8,13 10.7,13 13,13 13,11.4 13,8 11,8 11,11 8,11 	" />
+      <polygon points="13,22 13,19.3 13,17 11.4,17 8,17 8,19 11,19 11,22 	" />
+    </g>
+  </svg>
+);
+
 export const ExpandRightPanel: React.FC<IconProps> = ({
   className = "",
   width = 30,
@@ -202,6 +228,32 @@ export const FitImage: React.FC<IconProps> = ({
     focusable="false"
   >
     <path d="M10 20H13V22H8V17H10V20ZM22 22H17V20H20V17H22V22ZM15 12C16.6569 12 18 13.3431 18 15C18 16.6569 16.6569 18 15 18C13.3431 18 12 16.6569 12 15C12 13.3431 13.3431 12 15 12ZM15 13.5C14.1716 13.5 13.5 14.1716 13.5 15C13.5 15.8284 14.1716 16.5 15 16.5C15.8284 16.5 16.5 15.8284 16.5 15C16.5 14.1716 15.8284 13.5 15 13.5ZM13 10H10V13H8V8H13V10ZM22 13H20V10H17V8H22V13Z" />
+  </svg>
+);
+
+export const FullScreen: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  fill = "currentColor",
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g>
+      <polygon points="13,8 10.3,8 8,8 8,9.6 8,13 10,13 10,10 13,10 	" />
+      <polygon points="8,17 8,19.7 8,22 9.6,22 13,22 13,20 10,20 10,17 	" />
+      <polygon points="17,22 19.7,22 22,22 22,20.4 22,17 20,17 20,20 17,20 	" />
+      <polygon points="22,13 22,10.3 22,8 20.4,8 17,8 17,10 20,10 20,13 	" />
+    </g>
   </svg>
 );
 

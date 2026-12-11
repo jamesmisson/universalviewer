@@ -146,6 +146,7 @@ export type HeaderPanelOptions = {
   feedbackEnabled?: boolean;
   shareEnabled?: boolean;
   embedEnabled?: boolean;
+  fullscreenEnabled?: boolean;
 };
 
 export type HeaderPanelContent = {
@@ -158,6 +159,8 @@ export type HeaderPanelContent = {
   feedback: string;
   share: string;
   embed: string;
+  fullScreen: string;
+  exitFullScreen: string;
 };
 
 type HeaderPanel = ModuleConfig & {
