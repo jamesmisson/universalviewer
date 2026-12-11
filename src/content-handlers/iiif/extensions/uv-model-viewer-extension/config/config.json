@@ -148,14 +148,18 @@
         "helpEnabled": false,
         "helpUrl": "https://universalviewer.io",
         "downloadEnabled": true,
-        "bookmarkEnabled": true
+        "bookmarkEnabled": true,
+        "openEnabled": true,
+        "feedbackEnabled": true
       },
       "content": {
         "close": "$close",
         "settings": "$settings",
         "help": "$help",
         "download": "$download",
-        "bookmark": "$bookmark"
+        "bookmark": "$bookmark",
+        "open": "$open",
+        "feedback": "$feedback"
       }
     },
     "helpDialogue": {

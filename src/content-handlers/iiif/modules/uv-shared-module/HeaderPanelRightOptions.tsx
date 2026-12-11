@@ -5,6 +5,7 @@ import { IIIFExtensionHost } from "../../IIIFExtensionHost";
 import { IExtension } from "./IExtension";
 import { HeaderPanelContent, HeaderPanelOptions } from "../../BaseConfig";
 import { Bookmark, Download, Settings } from "./Icons";
+import { Documents } from "../../Utils";
 
 interface Props {
   extensionHost: IIIFExtensionHost;
@@ -32,6 +33,9 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
   const showSettings = options.settingsButtonEnabled !== false;
   const showDownload = options.downloadEnabled !== false;
   const showBookmark = options.bookmarkEnabled === true;
+  // Only shows when embedded: opens the item in the full viewer
+  const showOpen = options.openEnabled === true && Documents.isInIFrame();
+  const showFeedback = options.feedbackEnabled === true;
 
   // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
   const visibleButtons = [
@@ -40,12 +44,33 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
     showDownload && "download",
     showBookmark && "bookmark",
     showSettings && "settings",
+    showOpen && "open",
   ].filter(Boolean);
   const alignFor = (name: string) =>
     visibleButtons.at(-1) === name ? "end" : "center";
 
   return (
     <>
+      {showFeedback && (
+        <Button
+          className="feedback"
+          label={content.feedback}
+          tooltipAlign={alignFor("feedback")}
+          onClick={() => extensionHost.publish(IIIFEvents.FEEDBACK)}
+        >
+          F{/* JM todo: feedback icon */}
+        </Button>
+      )}
+      {showOpen && (
+        <Button
+          className="open"
+          label={content.open}
+          tooltipAlign={alignFor("open")}
+          onClick={() => extensionHost.publish(IIIFEvents.OPEN)}
+        >
+          0{/* JM todo: open icon */}
+        </Button>
+      )}
       {showBookmark && (
         <Button
           className="bookmark"

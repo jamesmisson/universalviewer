@@ -142,6 +142,9 @@ export type HeaderPanelOptions = {
   downloadEnabled: boolean;
   /** Determines if the bookmark button is shown in the header */
   bookmarkEnabled?: boolean;
+  openEnabled?: boolean;
+  feedbackEnabled?: boolean;
+  shareEnabled?: boolean;
 };
 
 export type HeaderPanelContent = {
@@ -150,6 +153,9 @@ export type HeaderPanelContent = {
   help: string;
   download: string;
   bookmark: string;
+  open: string;
+  feedback: string;
+  share: string;
 };
 
 type HeaderPanel = ModuleConfig & {
