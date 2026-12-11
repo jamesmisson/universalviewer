@@ -4,7 +4,7 @@ import { IIIFEvents } from "../../IIIFEvents";
 import { IIIFExtensionHost } from "../../IIIFExtensionHost";
 import { IExtension } from "./IExtension";
 import { HeaderPanelContent, HeaderPanelOptions } from "../../BaseConfig";
-import { Settings } from "./Icons";
+import { Download, Settings } from "./Icons";
 
 interface Props {
   extensionHost: IIIFExtensionHost;
@@ -30,13 +30,33 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
 
   const showHelp = !!(options.helpEnabled && options.helpUrl);
   const showSettings = options.settingsButtonEnabled !== false;
+  const showDownload = options.downloadEnabled !== false;
 
   // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
-  const lastButton = showSettings ? "settings" : showHelp ? "help" : "locale";
-  const alignFor = (name: string) => (lastButton === name ? "end" : "center");
+  const visibleButtons = [
+    alternateLocale && "locale",
+    showHelp && "help",
+    showDownload && "download",
+    showSettings && "settings",
+  ].filter(Boolean);
+  const alignFor = (name: string) =>
+    visibleButtons.at(-1) === name ? "end" : "center";
 
   return (
     <>
+      {showDownload && (
+        <Button
+          className="download"
+          label={content.download}
+          tooltipAlign={alignFor("download")}
+          onClick={(e) => {
+            const el = e.currentTarget;
+            extensionHost.publish(IIIFEvents.SHOW_DOWNLOAD_DIALOGUE, el);
+          }}
+        >
+          <Download />
+        </Button>
+      )}
       {alternateLocale && (
         <Button
           className="localeToggle"

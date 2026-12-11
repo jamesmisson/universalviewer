@@ -138,12 +138,15 @@ export type HeaderPanelOptions = {
   helpUrl?: string;
   /** Determines if the manifest title is shown in the header */
   titleEnabled?: boolean;
+  /** Determines if the download button is shown in the header */
+  downloadEnabled: boolean;
 };
 
 export type HeaderPanelContent = {
   close: string;
   settings: string;
   help: string;
+  download: string;
 };
 
 type HeaderPanel = ModuleConfig & {

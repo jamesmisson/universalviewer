@@ -133,12 +133,14 @@
         "localeToggleEnabled": false,
         "settingsButtonEnabled": true,
         "helpEnabled": false,
-        "helpUrl": "https://universalviewer.io"
+        "helpUrl": "https://universalviewer.io",
+        "downloadEnabled": true
       },
       "content": {
         "close": "$close",
         "settings": "$settings",
-        "help": "$help"
+        "help": "$help",
+        "download": "$download"
       }
     },
     "helpDialogue": {

@@ -72,6 +72,30 @@ export const CollapseLeftPanel: React.FC<IconProps> = ({
   </svg>
 );
 
+export const Download: React.FC<IconProps> = ({
+  className = "",
+  width = 30,
+  height = 30,
+  fill = "currentColor",
+  style = {},
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 30 30"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    style={style}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M19.4,14.1L15,18.5l-4.4-4.4l1.2-1.3L14,15V8h2v7l2.2-2.1L19.4,14.1z M20,17v3c-3.3,0-6.7,0-10,0
+        v-3H8c0,1.7,0,3.3,0,5c4.7,0,9.3,0,14,0c0-1.7,0-3.3,0-5H20z"
+    />
+  </svg>
+);
+
 export const ExpandRightPanel: React.FC<IconProps> = ({
   className = "",
   width = 30,

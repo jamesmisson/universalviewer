@@ -212,12 +212,14 @@
         "centerOptionsEnabled": true,
         "localeToggleEnabled": false,
         "settingsButtonEnabled": true,
-        "titleEnabled": true
+        "titleEnabled": true,
+        "downloadEnabled": true
       },
       "content": {
         "close": "$close",
         "settings": "$settings",
-        "help": "$help"
+        "help": "$help",
+        "download": "$download"
       }
     },
     "helpDialogue": {

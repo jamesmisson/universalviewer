@@ -40,6 +40,16 @@ Other options for functionality that has been carried over are now found in the 
 - galleryButtonEnabled
 - pagingToggleEnabled
 
+<!--
+notes: moved from footer panel to header panel:
+content
+download
+
+config
+downloadEnabled
+
+ -->
+
 ### Content
 
 #### OpenSeadragonCenterPanel
