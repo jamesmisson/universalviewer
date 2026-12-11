@@ -29,19 +29,14 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
   content,
 }) => {
   const locales = extension.data.locales;
-  const showLocale =
-    options.localeToggleEnabled === true &&
-    !!locales &&
-    locales.length > 1 &&
-    !extension.isMobileMetric();
-  const alternateLocale = showLocale ? extension.getAlternateLocale() : null;
-  const localeCode = alternateLocale?.name.split("-")[0].toUpperCase();
 
+  const showLocale =
+    options.localeToggleEnabled === true && !!locales && locales.length > 1;
   const showHelp = !!(options.helpEnabled && options.helpUrl);
   const showSettings = options.settingsButtonEnabled !== false;
   const showDownload = options.downloadEnabled !== false;
   const showBookmark = options.bookmarkEnabled === true;
-  // Only shows when embedded: opens the item in the full viewer
+  // Only shows when embedded in an iframe: opens the page set in the 'open template'
   const showOpen = options.openEnabled === true && Documents.isInIFrame();
   const showFeedback = options.feedbackEnabled === true;
   const showShare =
@@ -53,15 +48,22 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
 
   const isFullScreen = extension.isFullScreen();
 
+  const alternateLocale = showLocale ? extension.getAlternateLocale() : null;
+  const localeCode = alternateLocale?.name.split("-")[0].toUpperCase();
+
   // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
+  // visibleButtons must be in the same order as the Button components
   const visibleButtons = [
+    showEmbed && "embed",
+    showShare && "share",
+    showFeedback && "feedback",
+    showOpen && "open",
+    showBookmark && "bookmark",
+    showDownload && "download",
     alternateLocale && "locale",
     showHelp && "help",
-    showDownload && "download",
-    showBookmark && "bookmark",
     showSettings && "settings",
-    showOpen && "open",
-    showShare && "share",
+    showFullScreen && "fullScreen",
   ].filter(Boolean);
   const alignFor = (name: string) =>
     visibleButtons.at(-1) === name ? "end" : "center";
