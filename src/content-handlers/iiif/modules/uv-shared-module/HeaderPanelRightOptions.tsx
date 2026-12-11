@@ -4,7 +4,7 @@ import { IIIFEvents } from "../../IIIFEvents";
 import { IIIFExtensionHost } from "../../IIIFExtensionHost";
 import { IExtension } from "./IExtension";
 import { HeaderPanelContent, HeaderPanelOptions } from "../../BaseConfig";
-import { Bookmark, Download, Settings } from "./Icons";
+import { Bookmark, Download, Settings, Share } from "./Icons";
 import { Documents } from "../../Utils";
 
 interface Props {
@@ -36,6 +36,10 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
   // Only shows when embedded: opens the item in the full viewer
   const showOpen = options.openEnabled === true && Documents.isInIFrame();
   const showFeedback = options.feedbackEnabled === true;
+  const showShare =
+    options.shareEnabled !== false && extension.helper.isUIEnabled("share");
+  const showEmbed =
+    options.embedEnabled === true && extension.helper.isUIEnabled("embed");
 
   // The far right button gets its tooltip aligned to the end so it doesn't run off the edge of the viewer
   const visibleButtons = [
@@ -45,12 +49,39 @@ const HeaderPanelRightOptions: React.FC<Props> = ({
     showBookmark && "bookmark",
     showSettings && "settings",
     showOpen && "open",
+    showShare && "share",
   ].filter(Boolean);
   const alignFor = (name: string) =>
     visibleButtons.at(-1) === name ? "end" : "center";
 
   return (
     <>
+      {showEmbed && (
+        <Button
+          className="embed"
+          label={content.embed}
+          tooltipAlign={alignFor("embed")}
+          onClick={(e) => {
+            const el = e.currentTarget;
+            extensionHost.publish(IIIFEvents.SHOW_EMBED_DIALOGUE, el);
+          }}
+        >
+          E{/* JM todo: embed icon */}
+        </Button>
+      )}
+      {showShare && (
+        <Button
+          className="share"
+          label={content.share}
+          tooltipAlign={alignFor("share")}
+          onClick={(e) => {
+            const el = e.currentTarget;
+            extensionHost.publish(IIIFEvents.SHOW_SHARE_DIALOGUE, el);
+          }}
+        >
+          <Share />
+        </Button>
+      )}
       {showFeedback && (
         <Button
           className="feedback"

@@ -145,6 +145,7 @@ export type HeaderPanelOptions = {
   openEnabled?: boolean;
   feedbackEnabled?: boolean;
   shareEnabled?: boolean;
+  embedEnabled?: boolean;
 };
 
 export type HeaderPanelContent = {
@@ -156,6 +157,7 @@ export type HeaderPanelContent = {
   open: string;
   feedback: string;
   share: string;
+  embed: string;
 };
 
 type HeaderPanel = ModuleConfig & {

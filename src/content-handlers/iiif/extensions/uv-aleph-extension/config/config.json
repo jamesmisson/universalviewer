@@ -139,7 +139,8 @@
         "bookmarkEnabled": true,
         "openEnabled": true,
         "feedbackEnabled": true,
-        "shareEnabled": true
+        "shareEnabled": true,
+        "embedEnabled": true
       },
       "content": {
         "close": "$close",
@@ -149,7 +150,8 @@
         "bookmark": "$bookmark",
         "open": "$open",
         "feedback": "$feedback",
-        "share": "$share"
+        "share": "$share",
+        "embed": "$embed"
       }
     },
     "helpDialogue": {

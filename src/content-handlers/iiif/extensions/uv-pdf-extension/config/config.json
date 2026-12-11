@@ -140,7 +140,9 @@
         "downloadEnabled": true,
         "bookmarkEnabled": true,
         "openEnabled": true,
-        "feedbackEnabled": true
+        "feedbackEnabled": true,
+        "shareEnabled": true,
+        "embedEnabled": true
       },
       "content": {
         "close": "$close",
@@ -149,7 +151,9 @@
         "download": "$download",
         "bookmark": "$bookmark",
         "open": "$open",
-        "feedback": "$feedback"
+        "feedback": "$feedback",
+        "share": "$share",
+        "embed": "$embed"
       }
     },
     "helpDialogue": {
@@ -333,7 +337,9 @@
         "downloadEnabled": true,
         "bookmarkEnabled": true,
         "openEnabled": true,
-        "feedbackEnabled": true
+        "feedbackEnabled": true,
+        "shareEnabled": true,
+        "embedEnabled": true
       },
       "content": {
         "emptyValue": "$pleaseEnterValue",
@@ -350,7 +356,9 @@
         "download": "$download",
         "bookmark": "$bookmark",
         "open": "$open",
-        "feedback": "$feedback"
+        "feedback": "$feedback",
+        "share": "$share",
+        "embed": "$embed"
       }
     },
     "shareDialogue": {

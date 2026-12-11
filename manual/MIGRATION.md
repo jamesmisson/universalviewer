@@ -41,13 +41,20 @@ Other options for functionality that has been carried over are now found in the 
 - pagingToggleEnabled
 
 <!--
-notes: moved from footer panel to header panel:
-content
+notes: moved from footer panel to header panel (and, for the pdf extension, pdf header panel):
+### content
 download
+bookmark
+feedback
+share
+embed
 
-config
+### config
 downloadEnabled
-
+bookmarkEnabled
+feedbackEnabled
+shareEnabled
+embedEnabled
  -->
 
 ### Content
